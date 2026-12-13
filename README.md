@@ -1,6 +1,6 @@
 # Interactive HCM Workspace
 
-Protótipo local de uma experiência de gestão de talentos com tabela operacional e interface conversacional. A Fase 1 demonstra como uma solicitação em linguagem natural pode atualizar componentes interativos sem acoplar a interface a um modelo de IA ou backend específico.
+O Interactive HCM Workspace é um protótipo local de uma experiência de gestão de talentos com tabela operacional e interface conversacional. A Fase 1 visa demonstrar como uma solicitação em linguagem natural pode atualizar componentes interativos sem acoplar a interface a um modelo de IA ou backend específico.
 
 ## Funcionalidades
 
@@ -11,8 +11,6 @@ Protótipo local de uma experiência de gestão de talentos com tabela operacion
 - Assistente demonstrativo com comandos para ranking, status e limpeza de filtros.
 - Serviço assíncrono desacoplado que fornece dados fictícios.
 - Estados de carregamento, erro, nova tentativa e resultado vazio.
-
-Os registros são sintéticos e destinados somente à demonstração. Não insira dados pessoais ou informações corporativas reais.
 
 ## Tecnologias
 
@@ -69,8 +67,17 @@ src/
 └── utils/               # Filtros, ordenação e roteamento demonstrativo
 ```
 
-O `Dashboard` mantém o estado da experiência e compõe os componentes. `useCandidates` carrega os registros por meio de `candidateService`; tabela e filtros recebem dados por props. `interpretCandidateRequest` roteia comandos determinísticos e devolve uma resposta discriminada (`text` ou `candidate_table`). A lógica conversacional é simulada: não há LLM nem chamada externa.
+O `Dashboard` mantém o estado da experiência e compõe os componentes. `useCandidates` carrega os registros por meio de `candidateService`; tabela e filtros recebem dados por props. `interpretCandidateRequest` roteia comandos determinísticos e devolve uma resposta discriminada (`text` ou `candidate_table`).
 
+## CHAT
+<img width="756" height="484" alt="Captura de tela 2026-12-13 161347" src="https://github.com/user-attachments/assets/b4fb57c3-a58d-4de0-a01c-6a7738de5c2c" />
+
+Na Fase 1, o mecanismo de interpretação será simulado. \
+Na Fase 3, deve-se substituir essa camada por um agente com LLM e Function Calling.
+
+---
+ Essa separação é fundamental: a interface não deve depender de um modelo específico de inteligência artificial.
+---
 ## Comandos demonstrativos
 
 - “Mostre os cinco candidatos com maiores pontuações do processo seletivo 001”
