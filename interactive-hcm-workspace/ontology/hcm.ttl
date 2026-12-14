@@ -1,0 +1,117 @@
+@prefix hcm: <https://example.org/hcm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/hcm> a owl:Ontology ;
+    rdfs:label "Interactive HCM domain ontology"@en ;
+    rdfs:comment "Synthetic prototype vocabulary for recruitment, people, skills, projects, and performance."@en .
+
+hcm:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "A conceptual human identity; not a persisted source-of-record entity in this prototype."@en .
+
+hcm:Candidate a owl:Class ;
+    rdfs:subClassOf hcm:Person ;
+    rdfs:label "Candidate"@en ;
+    rdfs:comment "A person participating in one or more recruitment processes."@en .
+
+hcm:Employee a owl:Class ;
+    rdfs:subClassOf hcm:Person ;
+    rdfs:label "Employee"@en ;
+    rdfs:comment "A person with an employment record in the simulated HCM system."@en .
+
+hcm:Department a owl:Class ;
+    rdfs:label "Department"@en ;
+    rdfs:comment "An organizational unit to which employees belong."@en .
+
+hcm:RecruitmentProcess a owl:Class ;
+    rdfs:label "Recruitment process"@en ;
+    rdfs:comment "A governed hiring process with a stable source identifier."@en .
+
+hcm:CandidateEvaluation a owl:Class ;
+    rdfs:label "Candidate evaluation"@en ;
+    rdfs:comment "An evaluation of a candidate in a recruitment process at a particular stage."@en .
+
+hcm:Project a owl:Class ;
+    rdfs:label "Project"@en ;
+    rdfs:comment "A work initiative with a lifecycle status and dates."@en .
+
+hcm:Allocation a owl:Class ;
+    rdfs:label "Allocation"@en ;
+    rdfs:comment "A time-bounded assignment of an employee to a project."@en .
+
+hcm:Skill a owl:Class ;
+    rdfs:label "Skill"@en ;
+    rdfs:comment "A competency associated with an employee and proficiency level."@en .
+
+hcm:PerformanceReview a owl:Class ;
+    rdfs:label "Performance review"@en ;
+    rdfs:comment "A periodic performance record for an employee."@en .
+
+hcm:participatesIn a owl:ObjectProperty ;
+    rdfs:label "participates in"@en ;
+    rdfs:comment "Connects a candidate to a recruitment process."@en ;
+    rdfs:domain hcm:Candidate ;
+    rdfs:range hcm:RecruitmentProcess .
+
+hcm:evaluatedIn a owl:ObjectProperty ;
+    rdfs:label "evaluated in"@en ;
+    rdfs:comment "Connects a candidate to one of their evaluation records."@en ;
+    rdfs:domain hcm:Candidate ;
+    rdfs:range hcm:CandidateEvaluation .
+
+hcm:evaluatesCandidate a owl:ObjectProperty ;
+    rdfs:label "evaluates candidate"@en ;
+    rdfs:comment "Identifies the candidate assessed by an evaluation."@en ;
+    rdfs:domain hcm:CandidateEvaluation ;
+    rdfs:range hcm:Candidate .
+
+hcm:evaluatesProcess a owl:ObjectProperty ;
+    rdfs:label "evaluates process"@en ;
+    rdfs:comment "Identifies the recruitment process context for an evaluation."@en ;
+    rdfs:domain hcm:CandidateEvaluation ;
+    rdfs:range hcm:RecruitmentProcess .
+
+hcm:belongsTo a owl:ObjectProperty ;
+    rdfs:label "belongs to"@en ;
+    rdfs:comment "Connects an employee to their department."@en ;
+    rdfs:domain hcm:Employee ;
+    rdfs:range hcm:Department .
+
+hcm:allocatedTo a owl:ObjectProperty ;
+    rdfs:label "allocated to"@en ;
+    rdfs:comment "Connects an employee to a project through an allocation record."@en ;
+    rdfs:domain hcm:Employee ;
+    rdfs:range hcm:Project .
+
+hcm:hasAllocation a owl:ObjectProperty ;
+    rdfs:label "has allocation"@en ;
+    rdfs:comment "Connects an employee to a time-bounded allocation record."@en ;
+    rdfs:domain hcm:Employee ;
+    rdfs:range hcm:Allocation .
+
+hcm:allocationForProject a owl:ObjectProperty ;
+    rdfs:label "allocation for project"@en ;
+    rdfs:comment "Connects an allocation record to its project."@en ;
+    rdfs:domain hcm:Allocation ;
+    rdfs:range hcm:Project .
+
+hcm:hasSkill a owl:ObjectProperty ;
+    rdfs:label "has skill"@en ;
+    rdfs:comment "Connects an employee to an explicitly recorded skill."@en ;
+    rdfs:domain hcm:Employee ;
+    rdfs:range hcm:Skill .
+
+hcm:hasReview a owl:ObjectProperty ;
+    rdfs:label "has review"@en ;
+    rdfs:comment "Connects an employee to a performance review."@en ;
+    rdfs:domain hcm:Employee ;
+    rdfs:range hcm:PerformanceReview .
+
+hcm:sourceRecordId a owl:DatatypeProperty ;
+    rdfs:label "source record identifier"@en ;
+    rdfs:comment "Stable identifier assigned by the authoritative source system."@en ;
+    rdfs:domain hcm:Person ;
+    rdfs:range xsd:string .
