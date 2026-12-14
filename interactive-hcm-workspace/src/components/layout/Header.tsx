@@ -1,28 +1,39 @@
 interface HeaderProps {
-  search: string;
-  onSearchChange: (value: string) => void;
+  pageTitle: string;
+  search?: string;
+  onSearchChange?: (value: string) => void;
+  searchPlaceholder?: string;
 }
 
-function Header({ search, onSearchChange }: HeaderProps) {
+function Header({
+  pageTitle,
+  search = "",
+  onSearchChange,
+  searchPlaceholder = "Buscar nesta tela...",
+}: HeaderProps) {
   return (
     <header className="topbar">
       <div className="breadcrumb">
         <span>Workspace</span>
         <span aria-hidden="true">/</span>
-        <strong>Visão geral</strong>
+        <strong>{pageTitle}</strong>
       </div>
 
-      <label className="global-search">
-        <span className="search-icon" aria-hidden="true">⌕</span>
-        <span className="visually-hidden">Buscar candidatos</span>
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Buscar candidato, cargo..."
-        />
-        <kbd>⌘ K</kbd>
-      </label>
+      {onSearchChange ? (
+        <label className="global-search">
+          <span className="search-icon" aria-hidden="true">⌕</span>
+          <span className="visually-hidden">Buscar registros nesta tela</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => onSearchChange(event.target.value)}
+            placeholder={searchPlaceholder}
+          />
+          <kbd>⌘ K</kbd>
+        </label>
+      ) : (
+        <div className="topbar-search-spacer" aria-hidden="true" />
+      )}
 
       <div className="topbar-actions">
         <button className="icon-button notification-button" type="button" aria-label="Notificações">

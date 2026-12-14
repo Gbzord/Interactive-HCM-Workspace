@@ -154,7 +154,12 @@ function Dashboard() {
   );
 
   return (
-    <MainLayout search={search} onSearchChange={setSearch}>
+    <MainLayout
+      pageTitle="Visão geral"
+      search={search}
+      onSearchChange={setSearch}
+      searchPlaceholder="Buscar candidato, cargo..."
+    >
       <div className="dashboard-layout" id="overview">
         <div className="dashboard-primary">
           <section className="welcome-section">

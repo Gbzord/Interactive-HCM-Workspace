@@ -4,20 +4,33 @@ import Sidebar from "./Sidebar";
 
 interface MainLayoutProps {
   children: ReactNode;
-  search: string;
-  onSearchChange: (value: string) => void;
+  search?: string;
+  onSearchChange?: (value: string) => void;
+  pageTitle?: string;
+  searchPlaceholder?: string;
 }
 
-function MainLayout({ children, search, onSearchChange }: MainLayoutProps) {
+function MainLayout({
+  children,
+  search,
+  onSearchChange,
+  pageTitle = "Visão geral",
+  searchPlaceholder,
+}: MainLayoutProps) {
   return (
     <div className="app-shell">
       <Sidebar />
       <div className="app-main">
-        <Header search={search} onSearchChange={onSearchChange} />
+        <Header
+          pageTitle={pageTitle}
+          search={search}
+          onSearchChange={onSearchChange}
+          searchPlaceholder={searchPlaceholder}
+        />
         <main className="workspace-content">{children}</main>
         <footer className="app-footer">
           <span>Interactive HCM Workspace</span>
-          <span>Fase 1 · Protótipo local</span>
+          <span>Fase 2 · Dados demonstrativos</span>
         </footer>
       </div>
     </div>

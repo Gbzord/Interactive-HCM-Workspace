@@ -1,11 +1,16 @@
 const navigationItems = [
-  { label: "Visão geral", href: "#overview", icon: "⌂", active: true },
-  { label: "Recrutamento", href: "#candidates", icon: "◈", active: false },
-  { label: "Candidatos", href: "#candidates", icon: "◎", active: false },
-  { label: "Analytics", href: "#analytics", icon: "▥", active: false },
+  { label: "Visão geral", href: "#overview", icon: "⌂", page: "overview" },
+  { label: "Candidatos", href: "#candidates", icon: "◎", page: "candidates" },
+  { label: "Analytics", href: "#analytics", icon: "▥", page: "analytics" },
+  { label: "Colaboradores", href: "#employees", icon: "♙", page: "employees" },
+  { label: "Projetos", href: "#projects", icon: "▦", page: "projects" },
+  { label: "Conhecimento", href: "#knowledge", icon: "✦", page: "knowledge" },
+  { label: "Grafo", href: "#graph", icon: "◉", page: "graph" },
 ];
 
 function Sidebar() {
+  const currentPage = window.location.hash.slice(1) || "overview";
+
   return (
     <aside className="sidebar">
       <a className="brand" href="#overview" aria-label="Interactive HCM, início">
@@ -27,17 +32,20 @@ function Sidebar() {
 
       <nav className="primary-navigation" aria-label="Navegação principal">
         <span className="navigation-label">WORKSPACE</span>
-        {navigationItems.map((item) => (
-          <a
-            className={`navigation-link${item.active ? " active" : ""}`}
-            href={item.href}
-            key={item.label}
-            aria-current={item.active ? "page" : undefined}
-          >
-            <span className="navigation-icon" aria-hidden="true">{item.icon}</span>
-            {item.label}
-          </a>
-        ))}
+        {navigationItems.map((item) => {
+          const isActive = currentPage === item.page;
+          return (
+            <a
+              className={`navigation-link${isActive ? " active" : ""}`}
+              href={item.href}
+              key={item.label}
+              aria-current={isActive ? "page" : undefined}
+            >
+              <span className="navigation-icon" aria-hidden="true">{item.icon}</span>
+              {item.label}
+            </a>
+          );
+        })}
       </nav>
 
       <div className="sidebar-bottom">
