@@ -1,6 +1,6 @@
 # Interactive HCM Workspace
 
-Workspace demonstrativo de gestão de talentos que reúne recrutamento, estrutura
+Workspace demonstrativo de gestão de talentos que agora reúne recrutamento, estrutura
 organizacional, projetos e relações de conhecimento em uma aplicação React. A
 Fase 2 adiciona uma API Symfony com PostgreSQL, consultas de conhecimento,
 ontologia HCM e visualizações de grafo. Todos os registros de demonstração são
@@ -243,8 +243,6 @@ tests/        testes de integração e navegação do frontend
 ## Escopo e limitações
 
 - Os dados fornecidos são sintéticos e destinados a desenvolvimento e demonstração.
-- A aplicação não inclui autenticação, autorização nem integração com sistemas
-  corporativos.
 - O alerta de projeto utiliza o status `delayed`; não é um mecanismo preditivo.
 - O grafo e a ontologia não executam inferência OWL e não atualizam os registros
 de origem.
